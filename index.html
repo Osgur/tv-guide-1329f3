@@ -68,6 +68,8 @@ ol.mini li{padding:3px 0}
 .pwr svg{width:30px;height:30px}
 .pwr.ok{border-color:#2fbf71;color:#2fbf71;box-shadow:0 0 0 6px rgba(47,191,113,.2)}
 .loc{background:#1e242b;border-radius:6px;padding:6px 10px}
+.inl{margin-left:auto;width:46%;background:#1e242b;border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.inl div{padding:4px 8px;border-radius:4px}.inl .focus{outline:3px solid #fff;font-weight:700}
 .msg{background:#fff;color:#111;border-radius:6px;padding:12px;margin:auto;text-align:center}
 .finish{border:4px solid var(--on);background:var(--onbg);border-radius:16px;padding:18px;margin-top:26px}
 .finish h3{margin-top:0;font-size:26px}
@@ -103,7 +105,8 @@ h2,h3{break-after:avoid}
 .tv{max-width:44%;background:#c9cdd1;padding:6px 6px 10px}
 .if{margin-left:60px}
 .screen{background:#f4f5f6;color:#111}
-.screen .loc{background:#e2e5e8}
+.screen .loc,.inl{background:#e2e5e8}
+.inl .focus{outline-color:#111}
 .pwr.ok{box-shadow:none}
 .hero{background:#d8dde3;color:#111}
 .tile{color:#111;background:#e6e8ea!important;border:1px solid #999}
@@ -158,6 +161,10 @@ h2,h3{break-after:avoid}
 <div class="tile" style="background:#b4232f">Express VPN</div>
 </div>
 </div></div><p class="cap">After step 3 you’ll see this. The white box shows where you are.</p></li>
+<li class="pic"><div class="if"><b>If you see ordinary telly, a black screen or “No signal” instead:</b>
+<ol class="mini"><li>Press <span class="k"><svg><use href="#i-input"/></svg>Input</span>. It’s the small button next to Power.</li><li>A list appears. Use the ring to move to <b>HDMI 1</b>. It might say <b>Chromecast</b> or <b>Google TV</b> instead.</li><li>Press <b>OK</b>.</li><li>Wait for the start screen.</li></ol>
+<p style="margin:8px 0 0">Nothing happens? Use the <b>telly’s own remote</b>: press its <b>Input</b> or <b>Source</b> button, choose <b>HDMI 1</b>, and press <b>OK</b>.</p></div></li>
+<li class="pic noprint"><div class="tv"><div class="screen"><div class="inl"><div>TV</div><div class="focus">HDMI 1</div><div>HDMI 2</div><div>HDMI 3</div></div></div></div><p class="cap">The list looks something like this. Pick HDMI 1.</p></li>
 </ol>
 <h3>How to move around</h3>
 <div class="ring">
@@ -262,7 +269,7 @@ h2,h3{break-after:avoid}
 <ol class="mini"><li>Wait a minute.</li><li>On iPlayer: choose a different UK place in ExpressVPN.</li><li>On anything else: check the VPN is off.</li></ol></div>
 <div class="prob"><h3>The remote does nothing</h3>
 <ol class="mini"><li>Point it at the telly and try again.</li><li>Slide the back off the remote.</li><li>Put in two new <b>AAA</b> batteries.</li></ol></div>
-<div class="prob"><h3>Black screen or “No signal”</h3>
+<div class="prob"><h3>Black screen, “No signal”, or ordinary telly instead of the start screen</h3>
 <ol class="mini"><li>Press <span class="k"><svg><use href="#i-input"/></svg>Input</span>.</li><li>Choose <b>HDMI 1</b>.</li><li>If that doesn’t work, use the telly’s own remote: press its <b>Input</b> or <b>Source</b> button and choose <b>HDMI 1</b>.</li></ol></div>
 <div class="prob"><h3>Everything is frozen</h3>
 <ol class="mini"><li>Pull out the Chromecast’s power plug.</li><li>Count to 10.</li><li>Plug it back in.</li><li>Wait two minutes for the start screen.</li></ol></div>
@@ -305,7 +312,7 @@ h2,h3{break-after:avoid}
 <dt><span class="k"><svg><use href="#i-mute"/></svg>Mute</span></dt><dd>Sound off, and back on.</dd>
 <dt><span class="k"><svg><use href="#i-vol"/></svg>Volume</span></dt><dd>The long button on the right-hand edge.</dd>
 <dt><span class="k"><svg><use href="#i-power"/></svg>Power</span></dt><dd>Turns the telly on and off.</dd>
-<dt><span class="k"><svg><use href="#i-input"/></svg>Input</span></dt><dd>Only for a black screen: choose HDMI 1.</dd>
+<dt><span class="k"><svg><use href="#i-input"/></svg>Input</span></dt><dd>Only if the start screen isn’t showing: choose HDMI 1.</dd>
 </dl>
 <a class="top" href="#top">↑ Back to the top</a>
 </section>
