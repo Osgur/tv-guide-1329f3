@@ -18,7 +18,7 @@
 <style>
 /* VOICE everyday, warm and plain: read on a phone, held next to the remote
    IDEA a simple step card, one column, one action per step, buttons drawn as they look
-   PICTURE the remote drawn full width with every button named by a line, plus the TV screens after the step they belong to
+   PICTURE the ring and OK drawn at the top, the full remote at the end, TV screens after the step they belong to
    COLOUR white, black, green = VPN ON (matches the app's green "Connected"), grey = VPN OFF
    TYPE Atkinson Hyperlegible, 20px body, 22px steps
    LAYOUT one column at most 640px wide on every screen; jump buttons at the top */
@@ -35,29 +35,33 @@ h3{font-size:24px;margin:26px 0 8px}
 p{margin:0 0 14px}
 section{padding-block:30px;border-top:3px solid var(--ink)}
 .nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:18px 0 8px}
-.nav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:72px;padding:10px;border:3px solid var(--ink);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:20px;line-height:1.2}
+.nav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:68px;padding:10px;border:3px solid var(--ink);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:20px;line-height:1.2}
 .nav a.on{background:var(--onbg);border-color:var(--on)}
 .nav a.off{background:var(--offbg);border-color:var(--off)}
 .rule{border:3px solid;border-radius:16px;padding:16px 18px;margin:12px 0}
 .rule.on{border-color:var(--on);background:var(--onbg)}
 .rule.off{border-color:var(--off);background:var(--offbg)}
-.rule b.big{display:block;font-size:26px;line-height:1.2}
+.rule b.big{display:block;font-size:26px;line-height:1.2;margin-top:8px}
 .badge{display:inline-block;color:#fff;font-weight:700;border-radius:999px;padding:2px 14px;font-size:20px;white-space:nowrap}
 .badge.on{background:#0b7a3e}.badge.off{background:#555b5f}
 ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
 ol.steps>li{counter-increment:s;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:22px;line-height:1.4}
 ol.steps>li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:22px}
-ol.steps>li.pic{display:block;border-bottom:1px solid var(--line);counter-increment:none}
+ol.steps>li.pic{display:block;counter-increment:none}
 ol.steps>li.pic::before{display:none}
+ol.mini{margin:0;padding-left:28px;font-size:20px}
+ol.mini li{padding:3px 0}
+.if{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;margin:0 0 0 60px;font-size:20px}
+.if>b:first-child{display:block;margin-bottom:4px}
 .k{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);background:var(--keybg);border-radius:999px;padding:0 12px 0 6px;font-weight:700;white-space:nowrap;line-height:1.5;vertical-align:baseline}
 .k svg{width:24px;height:24px;flex:none}
 .tv{background:#2a2e33;border-radius:12px;padding:10px 10px 14px;margin-top:6px}
 .screen{background:#0f1216;color:#eef2f5;border-radius:4px;padding:14px;font-size:15px;line-height:1.35;aspect-ratio:16/9;display:flex;flex-direction:column;gap:10px}
 .cap{font-size:19px;margin:8px 0 0;font-weight:700}
-.tabs{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.tabs b{border-bottom:2px solid #fff}
-.hero{flex:1;border-radius:6px;background:linear-gradient(120deg,#2b4a6b,#7a3e5a);padding:8px;display:flex;align-items:flex-end;font-weight:700;font-size:13px}
+.tabs{display:flex;gap:12px;flex-wrap:wrap;font-size:13px}.tabs b{border-bottom:2px solid currentColor}
+.hero{flex:1;border-radius:6px;background:linear-gradient(120deg,#2b4a6b,#7a3e5a);color:#fff;padding:8px;display:flex;align-items:flex-end;font-weight:700;font-size:13px}
 .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.tile{border-radius:5px;aspect-ratio:16/10;display:grid;place-items:center;text-align:center;font-weight:700;font-size:12px;padding:2px;line-height:1.1}
+.tile{border-radius:5px;aspect-ratio:16/10;display:grid;place-items:center;text-align:center;font-weight:700;font-size:12px;padding:2px;line-height:1.1;color:#fff}
 .tile.focus{outline:3px solid #fff;outline-offset:2px}
 .vpn{align-items:center;justify-content:center;text-align:center}
 .pwr{width:70px;height:70px;border-radius:50%;border:7px solid #59616a;display:grid;place-items:center;color:#9aa3ab}
@@ -72,14 +76,40 @@ ol.steps>li.pic::before{display:none}
 .say li{font-size:22px;font-weight:700;padding:6px 0}
 .note{background:var(--warn);border-radius:12px;padding:14px 16px;margin:14px 0}
 .prob{border:2px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
-.prob h3{margin:0 0 6px;font-size:22px}
+.prob h3{margin:0 0 8px;font-size:22px}
 .prob p{margin:0}
 .top{display:inline-block;margin-top:22px;font-size:19px;color:var(--ink);font-weight:700}
-.remote{width:100%;height:auto;display:block;margin:8px 0}
+.ring{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
+.ring svg{width:150px;height:auto}
+.ring p{margin:0 0 8px}
+.remote{width:100%;max-width:440px;height:auto;display:block;margin:8px auto}
 .remote text{font:700 17px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--ink)}
 .remote .ld{stroke:var(--ink);stroke-width:1.5}
-dl{margin:0}dt{font-weight:700;font-size:22px;margin-top:12px}dd{margin:0}
-@media print{section,.prob,.rule,.finish,.tv,ol.steps>li{break-inside:avoid}.nav,.top{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+dl{margin:0}dt{font-weight:700;font-size:22px;margin-top:14px}dd{margin:0}
+@media(max-width:380px){.ring{grid-template-columns:110px minmax(0,1fr)}.ring svg{width:110px}.if{margin-left:0}}
+@page{size:A4;margin:14mm}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-size:22px}
+main{max-width:none;padding:0}
+.nav,.top,.noprint{display:none!important}
+section{border-top:0;padding-block:0 10px;break-before:page}
+.newpage{break-before:page}
+ol.steps>li{font-size:24px;padding:6px 0}
+h3{margin-top:14px}
+ol.mini li{padding:0}
+ol.steps>li,.prob,.rule,.finish,.if,.tv,.ring,.remote,dt,dd{break-inside:avoid}
+h2,h3{break-after:avoid}
+.tv{max-width:44%;background:#c9cdd1;padding:6px 6px 10px}
+.if{margin-left:60px}
+.screen{background:#f4f5f6;color:#111}
+.screen .loc{background:#e2e5e8}
+.pwr.ok{box-shadow:none}
+.hero{background:#d8dde3;color:#111}
+.tile{color:#111;background:#e6e8ea!important;border:1px solid #999}
+.tile.focus{outline-color:#111}
+.remote{max-width:380px}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -91,6 +121,7 @@ dl{margin:0}dt{font-weight:700;font-size:22px;margin-top:12px}dd{margin:0}
 <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-input" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 11h7m-3-3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4l-2 3h4zM12 20l-2-3h4zM4 12l3-2v4zM20 12l-3-2v4z" fill="currentColor"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8a5 5 0 010 8M18.5 5.5a8.5 8.5 0 010 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 
 <main id="top">
@@ -98,49 +129,88 @@ dl{margin:0}dt{font-weight:700;font-size:22px;margin-top:12px}dd{margin:0}
 <p>For the Chromecast, the little gadget plugged into the back of the telly. The pictures are drawings, so the telly may look a little different, but the words will be the same.</p>
 
 <nav class="nav">
+<a href="#start">Start here</a>
 <a class="on" href="#iplayer">Watch BBC iPlayer</a>
 <a class="off" href="#irish">Watch RTÉ or TG4</a>
+<a href="#watching">While you’re watching</a>
 <a href="#help">Something’s wrong</a>
 <a href="#remote">The remote</a>
 </nav>
 
-<div class="rule on"><span class="badge on">VPN ON</span><b class="big" style="margin-top:8px">BBC iPlayer</b>Set to a UK place.</div>
-<div class="rule off"><span class="badge off">VPN OFF</span><b class="big" style="margin-top:8px">Everything else</b>RTÉ Player, TG4, YouTube, Netflix.</div>
-<p><b>Lost?</b> Press <span class="k"><svg><use href="#i-home"/></svg>Home</span> on the remote. It always takes you back to the start.</p>
+<h2 style="margin-top:22px">The one rule</h2>
+<p>The <b>VPN</b> is the <b>England switch</b>. When it’s on, the telly pretends to be in England, so BBC iPlayer works. Irish apps then think you’re away, so it must be off for them.</p>
+<div class="rule on"><span class="badge on">VPN ON</span><b class="big">BBC iPlayer</b>Set to a UK place.</div>
+<div class="rule off"><span class="badge off">VPN OFF</span><b class="big">Everything else</b>RTÉ Player, TG4, YouTube, Netflix.</div>
+
+<section id="start">
+<h2>Start here</h2>
+<ol class="steps">
+<li><div>Pick up the <b>small Chromecast remote</b>, not the telly’s own remote.</div></li>
+<li><div>Press <span class="k"><svg><use href="#i-power"/></svg>Power</span>. It’s the small button near the bottom.</div></li>
+<li><div>Wait for the start screen.</div></li>
+<li class="pic"><div class="tv"><div class="screen">
+<div class="tabs"><span>Search</span><b>For you</b><span>Movies</span><span>Shows</span><span>Apps</span></div>
+<div class="hero">Something to watch tonight</div>
+<div class="row">
+<div class="tile focus" style="background:#2b2b2b">BBC iPlayer</div>
+<div class="tile" style="background:#0f5d4a">RTÉ Player</div>
+<div class="tile" style="background:#5b2a86">TG4</div>
+<div class="tile" style="background:#b4232f">Express VPN</div>
+</div>
+</div></div><p class="cap">After step 3 you’ll see this. The white box shows where you are.</p></li>
+</ol>
+<h3>How to move around</h3>
+<div class="ring">
+<svg viewBox="0 0 120 120" role="img" aria-label="The ring and the OK button">
+<circle cx="60" cy="60" r="56" fill="var(--onbg)" stroke="var(--on)" stroke-width="4"/>
+<circle cx="60" cy="60" r="24" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>
+<g fill="var(--on)"><path d="M60 10l-8 11h16z"/><path d="M60 110l-8-11h16z"/><path d="M10 60l11-8v16z"/><path d="M110 60l-11-8v16z"/></g>
+<text x="60" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)" font-family="Atkinson Hyperlegible,sans-serif">OK</text>
+</svg>
+<div><p><b>The ring:</b> press its top, bottom, left or right edge to <b>move</b> the white box.</p><p><b>OK</b> (the middle): press to <b>choose</b>.</p></div>
+</div>
+<p><b>Lost?</b> Press <span class="k"><svg><use href="#i-home"/></svg>Home</span>. It always takes you back to the start screen.</p>
+<a class="top" href="#top">↑ Back to the top</a>
+</section>
 
 <section id="iplayer">
 <h2>Watch BBC iPlayer</h2>
 <h3>Part 1: turn the VPN on</h3>
 <ol class="steps">
 <li><div>Press <span class="k"><svg><use href="#i-home"/></svg>Home</span>.</div></li>
-<li><div>Move to <b>ExpressVPN</b>.</div></li>
+<li><div>Use the <span class="k"><svg><use href="#i-ring"/></svg>ring</span> to move to <b>ExpressVPN</b>.</div></li>
 <li><div>Press <span class="k"><svg><use href="#i-ok"/></svg>OK</span>.</div></li>
-<li class="pic"><div class="tv"><div class="screen vpn"><div class="pwr"><svg><use href="#i-power"/></svg></div><div>Not connected</div><div class="loc">Selected location <b>UK – London</b></div></div></div><p class="cap">After step 3 you’ll see this. Grey means the VPN is off.</p></li>
-<li><div>Look under the big round button. It should say <b>UK</b>, like <b>UK – London</b>.<br>If it says <b>Ireland</b>, move down to it, press <span class="k"><svg><use href="#i-ok"/></svg>OK</span> and choose a UK place.</div></li>
-<li><div>Move to the <b>big round button</b>.</div></li>
+<li class="pic noprint"><div class="tv"><div class="screen vpn"><div class="pwr"><svg><use href="#i-power"/></svg></div><div>Not connected</div><div class="loc">Selected location <b>UK – London</b></div></div></div><p class="cap">After step 3 you’ll see this. Grey means the VPN is off.</p></li>
+<li><div>Look under the big round button. It should say <b>UK</b>, like <b>UK – London</b>.</div></li>
+<li class="pic"><div class="if"><b>If it says Ireland instead:</b>
+<ol class="mini"><li>Use the ring to move down to <b>Ireland</b>.</li><li>Press <b>OK</b>.</li><li>Move to <b>UK – London</b>.</li><li>Press <b>OK</b>.</li></ol></div></li>
+<li><div>Use the <span class="k"><svg><use href="#i-ring"/></svg>ring</span> to move to the <b>big round button</b>.</div></li>
 <li><div>Press <span class="k"><svg><use href="#i-ok"/></svg>OK</span>.</div></li>
 <li><div>Wait a few seconds.</div></li>
-<li class="pic"><div class="tv"><div class="screen vpn"><div class="pwr ok"><svg><use href="#i-power"/></svg></div><div style="color:#2fbf71;font-weight:700">Connected</div><div class="loc">Current location <b>UK – London</b></div></div></div><p class="cap">After step 7 you’ll see this. Green means the VPN is on.</p></li>
+<li class="pic"><div class="tv"><div class="screen vpn"><div class="pwr ok"><svg><use href="#i-power"/></svg></div><div style="color:#1f9d5a;font-weight:700">Connected</div><div class="loc">Current location <b>UK – London</b></div></div></div><p class="cap">After step 7 you’ll see this. Green means the VPN is on.</p></li>
 </ol>
 
-<h3>Part 2: open iPlayer</h3>
+<h3 class="newpage">Part 2: open iPlayer</h3>
 <ol class="steps">
 <li><div>Press <span class="k"><svg><use href="#i-home"/></svg>Home</span>.</div></li>
-<li><div>Move to <b>BBC iPlayer</b>.</div></li>
+<li><div>Use the <span class="k"><svg><use href="#i-ring"/></svg>ring</span> to move to <b>BBC iPlayer</b>.</div></li>
 <li><div>Press <span class="k"><svg><use href="#i-ok"/></svg>OK</span>.</div></li>
-<li><div>Pick a programme. For live BBC One or Two, choose <b>Channels</b>.</div></li>
-<li><div>If it asks <b>“Do you have a TV licence?”</b>, answer it and carry on.</div></li>
+<li><div>Pick a programme and press <span class="k"><svg><use href="#i-ok"/></svg>OK</span>. For live BBC One or Two, choose <b>Channels</b>.</div></li>
 </ol>
+<div class="noprint">
 <div class="tv" style="margin-top:16px"><div class="screen"><div class="msg"><b>BBC iPlayer only works in the UK.</b><br>Sorry, it’s due to rights issues.</div></div></div>
 <p class="cap">If you see this instead, the VPN isn’t on. Go back to Part 1.</p>
+</div>
 
 <div class="finish">
 <h3>Finished with iPlayer? Turn the VPN OFF</h3>
 <p>Otherwise RTÉ and TG4 won’t work next time.</p>
 <ol class="steps">
 <li><div>Press <span class="k"><svg><use href="#i-home"/></svg>Home</span>.</div></li>
-<li><div>Move to <b>ExpressVPN</b>. Press <span class="k"><svg><use href="#i-ok"/></svg>OK</span>.</div></li>
-<li><div>Move to the green round button. Press <span class="k"><svg><use href="#i-ok"/></svg>OK</span>.</div></li>
+<li><div>Use the <span class="k"><svg><use href="#i-ring"/></svg>ring</span> to move to <b>ExpressVPN</b>.</div></li>
+<li><div>Press <span class="k"><svg><use href="#i-ok"/></svg>OK</span>.</div></li>
+<li><div>Use the ring to move to the <b>green round button</b>.</div></li>
+<li><div>Press <span class="k"><svg><use href="#i-ok"/></svg>OK</span>.</div></li>
 <li><div>It turns grey and says <b>Not connected</b>. Done.</div></li>
 </ol>
 </div>
@@ -152,20 +222,29 @@ dl{margin:0}dt{font-weight:700;font-size:22px;margin-top:12px}dd{margin:0}
 <p>First check the VPN is <b>off</b>.</p>
 <ol class="steps">
 <li><div>Press <span class="k"><svg><use href="#i-home"/></svg>Home</span>.</div></li>
-<li><div>Move to <b>ExpressVPN</b>. Press <span class="k"><svg><use href="#i-ok"/></svg>OK</span>.</div></li>
-<li><div>Look at the round button. <b>Grey, “Not connected”</b>: good, carry on.<br><b>Green, “Connected”</b>: press <span class="k"><svg><use href="#i-ok"/></svg>OK</span> to turn it off.</div></li>
-<li><div>Press <span class="k"><svg><use href="#i-home"/></svg>Home</span>.</div></li>
-<li><div>Move to <b>RTÉ Player</b> or <b>TG4</b>.</div></li>
+<li><div>Use the <span class="k"><svg><use href="#i-ring"/></svg>ring</span> to move to <b>ExpressVPN</b>.</div></li>
 <li><div>Press <span class="k"><svg><use href="#i-ok"/></svg>OK</span>.</div></li>
-<li><div>For live telly, choose <b>Live</b> (on TG4 it may say <b>Beo</b>).</div></li>
+<li><div>Look at the round button. <b>Grey, “Not connected”</b> is good: carry on to step 5.</div></li>
+<li class="pic"><div class="if"><b>If it’s green and says Connected:</b>
+<ol class="mini"><li>Use the ring to move to the green button.</li><li>Press <b>OK</b>.</li><li>Wait until it turns grey.</li></ol></div></li>
+<li><div>Press <span class="k"><svg><use href="#i-home"/></svg>Home</span>.</div></li>
+<li><div>Use the <span class="k"><svg><use href="#i-ring"/></svg>ring</span> to move to <b>RTÉ Player</b> or <b>TG4</b>.</div></li>
+<li><div>Press <span class="k"><svg><use href="#i-ok"/></svg>OK</span>.</div></li>
+<li><div>For live telly, choose <b>Live</b>. On TG4 it may say <b>Beo</b>.</div></li>
 </ol>
-<h3>While you’re watching</h3>
-<dl>
-<dt>Pause or play</dt><dd>Press <span class="k"><svg><use href="#i-ok"/></svg>OK</span>.</dd>
-<dt>Go back or skip ahead</dt><dd>Press the left or right edge of the <span class="k"><svg><use href="#i-ring"/></svg>ring</span>.</dd>
-<dt>Stop and go back</dt><dd>Press <span class="k"><svg><use href="#i-back"/></svg>Back</span>.</dd>
-</dl>
+<a class="top" href="#top">↑ Back to the top</a>
+</section>
 
+<section id="watching">
+<h2>While you’re watching</h2>
+<p>These work on iPlayer, RTÉ, TG4 and everything else.</p>
+<dl>
+<dt>Louder or quieter</dt><dd>Press the long <span class="k"><svg><use href="#i-vol"/></svg>Volume</span> button on the right-hand edge of the remote. Top is louder, bottom is quieter.</dd>
+<dt>Sound off and back on</dt><dd>Press <span class="k"><svg><use href="#i-mute"/></svg>Mute</span>.</dd>
+<dt>Pause, then play again</dt><dd>Press <span class="k"><svg><use href="#i-ok"/></svg>OK</span>.</dd>
+<dt>Go back a bit or skip ahead</dt><dd>Press the left or right edge of the <span class="k"><svg><use href="#i-ring"/></svg>ring</span>.</dd>
+<dt>Stop watching</dt><dd>Press <span class="k"><svg><use href="#i-back"/></svg>Back</span>.</dd>
+</dl>
 <h3>Or just ask it</h3>
 <p>Hold down <span class="k"><svg><use href="#i-mic"/></svg>Talk</span>, say what you want, then let go.</p>
 <ul class="say"><li>“Open RTÉ Player”</li><li>“Open BBC iPlayer”</li><li>“Open ExpressVPN”</li><li>“Search for Fair City”</li></ul>
@@ -175,12 +254,18 @@ dl{margin:0}dt{font-weight:700;font-size:22px;margin-top:12px}dd{margin:0}
 
 <section id="help">
 <h2>Something’s wrong</h2>
-<div class="prob"><h3>iPlayer says it only works in the UK</h3><p>Turn the VPN on (<a href="#iplayer">Part 1</a>). If it’s already green, turn it off, choose a <b>different UK place</b> from the list, turn it on again, then reopen iPlayer.</p></div>
-<div class="prob"><h3>RTÉ or TG4 says the programme isn’t available where you are</h3><p>The VPN is on. Turn it off (<a href="#irish">steps here</a>), then reopen the app.</p></div>
-<div class="prob"><h3>The picture keeps stopping</h3><p>Wait a minute. On iPlayer, try a different UK place in ExpressVPN. On anything else, check the VPN is off.</p></div>
-<div class="prob"><h3>The remote does nothing</h3><p>Point it at the telly and try again. Then change the two <b>AAA</b> batteries: slide the back off.</p></div>
-<div class="prob"><h3>Black screen or “No signal”</h3><p>Press <span class="k"><svg><use href="#i-input"/></svg>Input</span> and choose the HDMI the Chromecast is in. The telly’s own remote can do this too.</p></div>
-<div class="prob"><h3>Everything is frozen</h3><p>Pull out the Chromecast’s power plug. Count to 10. Plug it back in. Wait two minutes.</p></div>
+<div class="prob"><h3>iPlayer says it only works in the UK</h3>
+<ol class="mini"><li>Open ExpressVPN. If the button is grey, turn it on (<a href="#iplayer">Part 1</a>).</li><li>If it’s already green, press <b>OK</b> on it to turn it off.</li><li>Move down to the place name, press <b>OK</b>, and choose a <b>different UK place</b>.</li><li>Press <b>OK</b> on the round button to turn it back on.</li><li>Press Home and open iPlayer again.</li></ol></div>
+<div class="prob"><h3>RTÉ or TG4 says the programme isn’t available where you are</h3>
+<ol class="mini"><li>The VPN is on. Turn it off (<a href="#irish">steps here</a>).</li><li>Press Home and open the app again.</li></ol></div>
+<div class="prob"><h3>The picture keeps stopping</h3>
+<ol class="mini"><li>Wait a minute.</li><li>On iPlayer: choose a different UK place in ExpressVPN.</li><li>On anything else: check the VPN is off.</li></ol></div>
+<div class="prob"><h3>The remote does nothing</h3>
+<ol class="mini"><li>Point it at the telly and try again.</li><li>Slide the back off the remote.</li><li>Put in two new <b>AAA</b> batteries.</li></ol></div>
+<div class="prob"><h3>Black screen or “No signal”</h3>
+<ol class="mini"><li>Press <span class="k"><svg><use href="#i-input"/></svg>Input</span>.</li><li>Choose <b>HDMI 1</b>.</li><li>If that doesn’t work, use the telly’s own remote: press its <b>Input</b> or <b>Source</b> button and choose <b>HDMI 1</b>.</li></ol></div>
+<div class="prob"><h3>Everything is frozen</h3>
+<ol class="mini"><li>Pull out the Chromecast’s power plug.</li><li>Count to 10.</li><li>Plug it back in.</li><li>Wait two minutes for the start screen.</li></ol></div>
 <div class="prob"><h3>An app asks for a password</h3><p>Don’t guess. Ring Osgur.</p></div>
 <div class="note" style="font-size:22px"><b>Still stuck?</b> Turn the telly off and on again. If that doesn’t work, ring Osgur.</div>
 <a class="top" href="#top">↑ Back to the top</a>
@@ -188,6 +273,7 @@ dl{margin:0}dt{font-weight:700;font-size:22px;margin-top:12px}dd{margin:0}
 
 <section id="remote">
 <h2>The remote</h2>
+<p>Apart from YouTube and Netflix, the buttons have pictures, not words. The names here are just for this guide.</p>
 <svg class="remote" viewBox="0 0 360 520" role="img" aria-label="The remote, with every button named">
 <rect x="125" y="10" width="110" height="500" rx="55" fill="#eceeed" stroke="#8d9491" stroke-width="2"/>
 <rect x="233" y="150" width="7" height="74" rx="3" fill="#b9bfbc" stroke="#6f7673"/>
@@ -210,27 +296,17 @@ dl{margin:0}dt{font-weight:700;font-size:22px;margin-top:12px}dd{margin:0}
 <text x="354" y="64" text-anchor="end">Ring</text><text x="354" y="146" text-anchor="end">Volume</text><text x="354" y="198" text-anchor="end">Talk</text><text x="354" y="256" text-anchor="end">Mute</text><text x="354" y="314" text-anchor="end">Netflix</text><text x="354" y="446" text-anchor="end">Input</text>
 </g>
 </svg>
-<dl>
-<dt><span class="k"><svg><use href="#i-ring"/></svg>Ring</span></dt><dd>Press its top, bottom, left or right edge to move around the screen.</dd>
-<dt><span class="k"><svg><use href="#i-ok"/></svg>OK</span></dt><dd>The middle of the ring. Press to choose.</dd>
+<dl class="noprint">
+<dt><span class="k"><svg><use href="#i-ring"/></svg>Ring</span></dt><dd>Press its edges to move around the screen.</dd>
+<dt><span class="k"><svg><use href="#i-ok"/></svg>OK</span></dt><dd>The middle of the ring. Press to choose, or to pause.</dd>
 <dt><span class="k"><svg><use href="#i-home"/></svg>Home</span></dt><dd>Back to the start screen. Use it whenever you’re lost.</dd>
 <dt><span class="k"><svg><use href="#i-back"/></svg>Back</span></dt><dd>Goes back one step.</dd>
 <dt><span class="k"><svg><use href="#i-mic"/></svg>Talk</span></dt><dd>Hold it down and speak.</dd>
+<dt><span class="k"><svg><use href="#i-mute"/></svg>Mute</span></dt><dd>Sound off, and back on.</dd>
+<dt><span class="k"><svg><use href="#i-vol"/></svg>Volume</span></dt><dd>The long button on the right-hand edge.</dd>
 <dt><span class="k"><svg><use href="#i-power"/></svg>Power</span></dt><dd>Turns the telly on and off.</dd>
-<dt>Volume</dt><dd>The long button on the right-hand edge.</dd>
+<dt><span class="k"><svg><use href="#i-input"/></svg>Input</span></dt><dd>Only for a black screen: choose HDMI 1.</dd>
 </dl>
-<h3>The start screen</h3>
-<div class="tv"><div class="screen">
-<div class="tabs"><span>Search</span><b>For you</b><span>Movies</span><span>Shows</span><span>Apps</span></div>
-<div class="hero">Something to watch tonight</div>
-<div class="row">
-<div class="tile focus" style="background:#2b2b2b">BBC iPlayer</div>
-<div class="tile" style="background:#0f5d4a">RTÉ Player</div>
-<div class="tile" style="background:#5b2a86">TG4</div>
-<div class="tile" style="background:#b4232f">Express VPN</div>
-</div>
-</div></div>
-<p class="cap">After pressing Home you’ll see this. The white box shows where you are.</p>
 <a class="top" href="#top">↑ Back to the top</a>
 </section>
 </main>
