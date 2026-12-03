@@ -37,6 +37,7 @@ section{padding-block:30px;border-top:3px solid var(--ink)}
 .nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:18px 0 8px}
 .nav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:68px;padding:10px;border:3px solid var(--ink);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:20px;line-height:1.2}
 .nav a.on{background:var(--onbg);border-color:var(--on)}
+.nav a:last-child:nth-child(odd){grid-column:1/-1}
 .nav a.off{background:var(--offbg);border-color:var(--off)}
 .rule{border:3px solid;border-radius:16px;padding:16px 18px;margin:12px 0}
 .rule.on{border-color:var(--on);background:var(--onbg)}
@@ -70,6 +71,7 @@ ol.mini li{padding:3px 0}
 .loc{background:#1e242b;border-radius:6px;padding:6px 10px}
 .inl{margin-left:auto;width:46%;background:#1e242b;border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:6px;font-size:14px}
 .inl div{padding:4px 8px;border-radius:4px}.inl .focus{outline:3px solid #fff;font-weight:700}
+.wl{display:flex;flex-direction:column;gap:6px;font-size:14px}.wl div{background:#1e242b;padding:5px 10px;border-radius:4px}.wl .focus{outline:3px solid #fff;font-weight:700}
 .msg{background:#fff;color:#111;border-radius:6px;padding:12px;margin:auto;text-align:center}
 .finish{border:4px solid var(--on);background:var(--onbg);border-radius:16px;padding:18px;margin-top:26px}
 .finish h3{margin-top:0;font-size:26px}
@@ -106,7 +108,7 @@ h2,h3{break-after:avoid}
 .if{margin-left:60px}
 .screen{background:#f4f5f6;color:#111}
 .screen .loc,.inl{background:#e2e5e8}
-.inl .focus{outline-color:#111}
+.inl .focus,.wl .focus{outline-color:#111}.wl div{background:#e2e5e8}
 .pwr.ok{box-shadow:none}
 .hero{background:#d8dde3;color:#111}
 .tile{color:#111;background:#e6e8ea!important;border:1px solid #999}
@@ -138,6 +140,7 @@ h2,h3{break-after:avoid}
 <a href="#watching">While you’re watching</a>
 <a href="#help">Something’s wrong</a>
 <a href="#remote">The remote</a>
+<a href="#wifi">New WiFi password</a>
 </nav>
 
 <h2 style="margin-top:22px">The one rule</h2>
@@ -259,6 +262,46 @@ h2,h3{break-after:avoid}
 <a class="top" href="#top">↑ Back to the top</a>
 </section>
 
+<section id="wifi">
+<h2>New WiFi password</h2>
+<p>Only needed when the WiFi name or password changes, for example after a new router. You’ll need the <b>WiFi name</b> and <b>password</b>. They’re usually on a sticker on the router.</p>
+<p>Do one thing at a time: the telly first, Alexa another day if you like.</p>
+
+<h3>Part 1: the Chromecast</h3>
+<ol class="steps">
+<li><div>Press <span class="k"><svg><use href="#i-home"/></svg>Home</span>.</div></li>
+<li><div>Use the <span class="k"><svg><use href="#i-ring"/></svg>ring</span> to move <b>up</b> to the top of the screen, then <b>right</b> to the little round picture in the top right corner.</div></li>
+<li><div>Press <span class="k"><svg><use href="#i-ok"/></svg>OK</span>.</div></li>
+<li><div>Move to <b>Settings</b> (it has a little cog) and press <b>OK</b>.</div></li>
+<li><div>Move to <b>Network &amp; Internet</b> and press <b>OK</b>.</div></li>
+<li><div>A list of WiFi names appears. Move to <b>yours</b> and press <b>OK</b>.</div></li>
+<li class="pic noprint"><div class="tv"><div class="screen"><b>Network &amp; Internet</b><div class="wl"><div>Wi-Fi &nbsp;On</div><div class="focus">Your WiFi name</div><div>A neighbour’s WiFi</div><div>Another WiFi</div></div></div></div><p class="cap">Something like this. Pick your own WiFi name.</p></li>
+<li><div>A keyboard appears. Type the password: move to each letter with the ring and press <b>OK</b> on it.</div></li>
+<li class="pic"><div class="if"><b>Typing tips:</b>
+<ol class="mini"><li>Capital letters: press <b>OK</b> on the <b>up arrow</b> first.</li><li>Numbers and symbols: press <b>OK</b> on <b>?123</b>.</li><li>A mistake: press <b>OK</b> on the <b>⌫</b> key to rub out one letter.</li><li>Take your time. It doesn’t mind waiting.</li></ol></div></li>
+<li><div>When it’s all typed, move to the <b>arrow</b> or <b>Connect</b> button on the right of the keyboard and press <b>OK</b>.</div></li>
+<li><div>Wait. It should say <b>Connected</b> under your WiFi name.</div></li>
+<li><div>Press <span class="k"><svg><use href="#i-home"/></svg>Home</span>. Done.</div></li>
+</ol>
+<div class="if" style="margin:14px 0 0"><b>If it says the password is wrong:</b>
+<ol class="mini"><li>Move to your WiFi name again and press <b>OK</b>.</li><li>Type it again slowly. Capital letters matter, and <b>0</b> (zero) and <b>O</b> (the letter) look alike.</li></ol></div>
+
+<h3 class="newpage">Part 2: Alexa</h3>
+<p>Alexa is changed from the <b>Amazon Alexa app on your phone</b>, not by talking to it.</p>
+<ol class="steps">
+<li><div>On your phone, open the <b>Amazon Alexa</b> app.</div></li>
+<li><div>Tap <b>Devices</b> at the bottom.</div></li>
+<li><div>Tap <b>Echo &amp; Alexa</b>, then tap the Alexa you want to change.</div></li>
+<li><div>Tap the little <b>cog</b> in the top right corner.</div></li>
+<li><div>Find <b>Wi-Fi Network</b> and tap <b>Change</b> beside it.</div></li>
+<li><div>The app asks you to hold a button on Alexa. On most of them it’s the button with a <b>dot</b> (●). Hold it down until the light goes <b>orange</b>. This can take about 15 seconds.</div></li>
+<li><div>Follow what the app says on your phone. When it asks, pick <b>your WiFi name</b> and type the <b>password</b>.</div></li>
+<li><div>Wait for the app to say it’s done. Alexa’s light goes off and she’ll talk again.</div></li>
+</ol>
+<div class="note"><b>Stuck on Alexa?</b> Leave it. The telly works without it. Ring Osgur.</div>
+<a class="top" href="#top">↑ Back to the top</a>
+</section>
+
 <section id="help">
 <h2>Something’s wrong</h2>
 <div class="prob"><h3>iPlayer says it only works in the UK</h3>
@@ -271,6 +314,8 @@ h2,h3{break-after:avoid}
 <ol class="mini"><li>Point it at the telly and try again.</li><li>Slide the back off the remote.</li><li>Put in two new <b>AAA</b> batteries.</li></ol></div>
 <div class="prob"><h3>Black screen, “No signal”, or ordinary telly instead of the start screen</h3>
 <ol class="mini"><li>Press <span class="k"><svg><use href="#i-input"/></svg>Input</span>.</li><li>Choose <b>HDMI 1</b>.</li><li>If that doesn’t work, use the telly’s own remote: press its <b>Input</b> or <b>Source</b> button and choose <b>HDMI 1</b>.</li></ol></div>
+<div class="prob"><h3>It says “No internet” or nothing will load</h3>
+<ol class="mini"><li>Check the router’s lights are on.</li><li>If the WiFi password changed recently, follow <a href="#wifi">New WiFi password</a>.</li></ol></div>
 <div class="prob"><h3>Everything is frozen</h3>
 <ol class="mini"><li>Pull out the Chromecast’s power plug.</li><li>Count to 10.</li><li>Plug it back in.</li><li>Wait two minutes for the start screen.</li></ol></div>
 <div class="prob"><h3>An app asks for a password</h3><p>Don’t guess. Ring Osgur.</p></div>
